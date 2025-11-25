@@ -1,6 +1,6 @@
-import { PLACES } from '@/app/utils/constants'
+import { PLACES } from '@/app/utils/constants';
 
-import { default as PageClient } from './page-client'
+import { default as PageClient } from './page-client';
 
 // ⚠️ CACHING STRATEGY DECISION:
 // This is a place/card page - content is shared across users and changes rarely
@@ -20,21 +20,21 @@ import { default as PageClient } from './page-client'
 // import { cacheTag } from 'next/cache';
 // cacheTag('places', `place-${params.slug}`);  // Manual revalidation via updateTag/revalidateTag
 
-export default async function Page(
-  props: { params: Promise<{ slug: string }> }
-) {
-  'use cache'
+export default async function Page(props: {
+  params: Promise<{ slug: string }>;
+}) {
+  'use cache';
 
-  const params = await props.params
-  const place = PLACES.find((p) => p.slug === params.slug)!
+  const params = await props.params;
+  const place = PLACES.find((p) => p.slug === params.slug)!;
 
   // User should uncomment and configure ONE of the cacheLife/cacheTag options above
 
-  return <PageClient place={place} places={PLACES} />
+  return <PageClient place={place} places={PLACES} />;
 }
 
 export async function generateStaticParams() {
   return PLACES.map((place) => ({
     params: { slug: place.slug },
-  }))
+  }));
 }

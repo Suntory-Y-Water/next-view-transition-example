@@ -1,23 +1,44 @@
 interface Author {
-  name: string
-  handle: string
-  avatar: string
+  name: string;
+  handle: string;
+  avatar: string;
 }
 
 const AUTHORS: Record<string, Author> = {
-  'sebmarkbage': { name: 'Sebastian Silbermann', handle: 'sebmarkbage', avatar: '/avatars/sebmarkbage.jpg' },
-  'huozhi': { name: 'Jiachi Liu', handle: 'huozhi', avatar: '/avatars/huozhi.jpg' },
-  'ztanner': { name: 'Zack Tanner', handle: 'ztanner', avatar: '/avatars/ztanner.jpg' },
-  'leerob': { name: 'Lee Robinson', handle: 'leerob', avatar: '/avatars/leerob.jpg' },
-  'feedthejim': { name: 'Jimmy Lai', handle: 'feedthejim', avatar: '/avatars/feedthejim.jpg' },
-}
+  sebmarkbage: {
+    name: 'Sebastian Silbermann',
+    handle: 'sebmarkbage',
+    avatar: '/avatars/sebmarkbage.jpg',
+  },
+  huozhi: {
+    name: 'Jiachi Liu',
+    handle: 'huozhi',
+    avatar: '/avatars/huozhi.jpg',
+  },
+  ztanner: {
+    name: 'Zack Tanner',
+    handle: 'ztanner',
+    avatar: '/avatars/ztanner.jpg',
+  },
+  leerob: {
+    name: 'Lee Robinson',
+    handle: 'leerob',
+    avatar: '/avatars/leerob.jpg',
+  },
+  feedthejim: {
+    name: 'Jimmy Lai',
+    handle: 'feedthejim',
+    avatar: '/avatars/feedthejim.jpg',
+  },
+};
 
 export const POSTS = [
   {
     date: 'February 26th, 2025',
     title: 'Next.js 15.2',
     slug: 'nextjs-15-2',
-    description: 'Next.js 15.2 includes updates for debugging errors, metadata, Turbopack, and more:',
+    description:
+      'Next.js 15.2 includes updates for debugging errors, metadata, Turbopack, and more:',
     features: [
       {
         title: 'Redesigned error UI and improved stack traces',
@@ -25,7 +46,8 @@ export const POSTS = [
       },
       {
         title: 'Streaming metadata',
-        description: 'Async metadata will no longer block page rendering or client-side page transitions',
+        description:
+          'Async metadata will no longer block page rendering or client-side page transitions',
       },
       {
         title: 'Turbopack performance improvements',
@@ -33,14 +55,18 @@ export const POSTS = [
       },
       {
         title: 'React View Transitions (experimental)',
-        description: "Experimental support for React's new View Transitions API",
+        description:
+          "Experimental support for React's new View Transitions API",
       },
       {
         title: 'Node.js Middleware (experimental)',
-        description: 'Experimental support for using the Node.js runtime in Middleware',
+        description:
+          'Experimental support for using the Node.js runtime in Middleware',
       },
     ],
-    authors: ['sebmarkbage', 'huozhi', 'ztanner'].map((author) => AUTHORS[author]),
+    authors: ['sebmarkbage', 'huozhi', 'ztanner'].map(
+      (author) => AUTHORS[author],
+    ),
     content: `We've added a feature flag to enable the new experimental View Transitions API in React. This new API allows you to animate between different views and components in your application.
 
 We've overhauled the UI and presentation of error messages in Next.js, making them easier to understand. The new design highlights the core details of the error—such as the message, the relevant code frame, and the call stack—while reducing noise from code in libraries or dependencies. This means you can quickly get to the root of what went wrong and start fixing it faster.
@@ -49,7 +75,7 @@ Leveraging the newly introduced owner stacks feature in React, we're now able to
 
 We're also making it easier to customize your indicator preferences without needing to add additional configuration.
 `,
-  image: null,
+    image: null,
   },
   {
     date: 'January 3rd, 2025',
@@ -87,7 +113,8 @@ For example, id becomes part of the cache key. If we call getUser(1) multiple ti
       },
       {
         title: 'DX Improvements',
-        description: 'Improved error messages, pushState and replaceState support',
+        description:
+          'Improved error messages, pushState and replaceState support',
       },
       {
         title: 'Parallel & Intercepted Routes',
@@ -110,7 +137,7 @@ We've heard your feedback for improved clarity on how to self-host Next.js with 
     `,
     image: null,
   },
-]
+];
 
 export const PLACES = [
   {
@@ -126,23 +153,26 @@ export const PLACES = [
     name: `Xi'an`,
     image: '/cards/xian.png',
     slug: 'xian',
-    description: 'An ancient city in China with 2000 years history, amazing food, located in the central part of the Shaanxi Province.',
+    description:
+      'An ancient city in China with 2000 years history, amazing food, located in the central part of the Shaanxi Province.',
   },
   {
     id: 3,
     name: 'Barcelona',
     image: '/cards/barcelona.png',
     slug: 'barcelona',
-    description: 'A city on the coast of northeastern Spain. It is the capital and largest city of the autonomous community of Catalonia, as well as the second most populous municipality of Spain.',
+    description:
+      'A city on the coast of northeastern Spain. It is the capital and largest city of the autonomous community of Catalonia, as well as the second most populous municipality of Spain.',
   },
   {
     id: 4,
     name: 'Santa Monica',
     image: '/cards/santamonica.png',
     slug: 'santamonica',
-    description: 'A beachfront city in western Los Angeles County, California, United States. Situated on Santa Monica Bay, it is bordered on five sides by different neighborhoods of the city of Los Angeles.',
+    description:
+      'A beachfront city in western Los Angeles County, California, United States. Situated on Santa Monica Bay, it is bordered on five sides by different neighborhoods of the city of Los Angeles.',
   },
-]
+];
 
-export type Post = typeof POSTS[number]
-export type Place = typeof PLACES[number]
+export type Post = (typeof POSTS)[number];
+export type Place = (typeof PLACES)[number];
